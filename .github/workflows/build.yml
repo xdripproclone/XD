@@ -6,11 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o XDFiles.zip -d src
-      - name: fix
-        run: |
-          F=src/app/src/main/java/com/xd/files/MainActivity.kt
-          sed -i '/compose.setContent/a import androidx.activity.compose.BackHandler' $F
-          sed -i 's|p.dir.path + "/"|p.dir.path.let { if (it.length > 26) "…" + it.takeLast(25) else it } + "/"|; s/StartEllipsis/Ellipsis/' $F
+      - run: cp MainActivity.kt src/app/src/main/java/com/xd/files/
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
