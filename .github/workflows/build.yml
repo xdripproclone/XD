@@ -1,4 +1,9 @@
 name: unzip-build
+      - name: fix
+        run: |
+          F=src/app/src/main/java/com/xd/files/MainActivity.kt
+          sed -i '/compose.setContent/a import androidx.activity.compose.BackHandler' $F
+          sed -i 's|p.dir.path + "/"|p.dir.path.let { if (it.length > 26) "…" + it.takeLast(25) else it } + "/"|; s/StartEllipsis/Ellipsis/' $F
 on: [push, workflow_dispatch]
 jobs:
   apk:
