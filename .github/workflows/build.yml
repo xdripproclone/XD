@@ -6,7 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o XDFiles.zip -d src
-      - run: cp MainActivity.kt src/app/src/main/java/com/xd/files/
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
