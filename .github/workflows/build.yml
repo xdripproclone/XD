@@ -5,13 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o XDFiles.zip -d src
+        with: { fetch-depth: 0 }
+      - name: Unzip
+        run: |
+          ZIP=$(git -c core.quotepath=false log --diff-filter=AMR --name-only --pretty=format: -- '*.zip' | grep -m1 '\.zip$')
+          echo "ZIP: $ZIP"
+          rm -rf src
+          unzip -q "$ZIP" -d src
+          ls src/app/src/main/java/com/reandroid/archive/ZipAlign.java
+          ls src/app/src/main/java/com/xd/files/DexEditor.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
       - run: gradle -p src assembleDebug
       - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: src/app/build/outputs/apk/debug/*.apk
+        with: { name: apk, path: src/app/build/outputs/apk/debug/*.apk }
